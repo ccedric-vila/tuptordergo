@@ -60,36 +60,147 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <title>Edit Review</title>
     <style>
-        body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; background-color: #f9f9f9; padding: 20px; }
-        h2 { text-align: center; }
-        form { background-color: white; padding: 20px; border-radius: 8px; }
-        label { display: block; margin-top: 10px; }
-        textarea { width: 100%; height: 80px; resize: vertical; }
-        button { margin-top: 15px; background-color: #007BFF; color: white; border: none; padding: 8px 16px; cursor: pointer; border-radius: 4px; }
-        button:hover { background-color: #0056b3; }
-        .message { text-align: center; margin-top: 10px; color: green; }
-        .error { text-align: center; margin-top: 10px; color: red; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 650px;
+            margin: 50px auto;
+            background-color: #FFF8F0;
+            padding: 30px;
+            color: #333;
+        }
+        h2 {
+            text-align: center;
+            color: #E67A00;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+        form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(230, 122, 0, 0.1);
+            border: 1px solid #FFE4C4;
+        }
+        label {
+            display: block;
+            margin: 15px 0 8px;
+            color: #E67A00;
+            font-weight: 500;
+        }
+        textarea {
+            width: 100%;
+            height: 120px;
+            resize: vertical;
+            padding: 12px;
+            border: 1px solid #FFCC99;
+            border-radius: 6px;
+            font-family: inherit;
+            transition: border 0.3s;
+            margin-bottom: 10px;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: #E67A00;
+            box-shadow: 0 0 0 3px rgba(230, 122, 0, 0.1);
+        }
+        button {
+            margin-top: 20px;
+            background-color: #E67A00;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            cursor: pointer;
+            border-radius: 6px;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #CC6C00;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(230, 122, 0, 0.2);
+        }
+        .message {
+            text-align: center;
+            margin: 15px 0;
+            padding: 12px;
+            color: #4CAF50;
+            font-weight: 500;
+            background-color: #F0FFF0;
+            border-radius: 6px;
+            border: 1px solid #C8E6C9;
+        }
+        .error {
+            text-align: center;
+            margin: 15px 0;
+            padding: 12px;
+            color: #F44336;
+            font-weight: 500;
+            background-color: #FFF0F0;
+            border-radius: 6px;
+            border: 1px solid #FFCDD2;
+        }
         .star-rating {
             direction: rtl;
-            display: inline-flex;
+            display: flex;
             justify-content: center;
-            font-size: 2em;
+            font-size: 2.5em;
+            margin: 15px 0 25px;
         }
-        .star-rating input[type=radio] { display: none; }
+        .star-rating input[type=radio] {
+            display: none;
+        }
         .star-rating label {
-            color: #ccc;
+            color: #FFD699;
             cursor: pointer;
-            transition: color 0.2s;
-            padding: 0 3px;
+            transition: all 0.2s;
+            padding: 0 10px;
         }
-        .star-rating input[type=radio]:checked ~ label { color: gold; }
+        .star-rating input[type=radio]:checked ~ label {
+            color: #FFA726;
+            transform: scale(1.2);
+            text-shadow: 0 0 8px rgba(255, 167, 38, 0.4);
+        }
         .star-rating label:hover,
-        .star-rating label:hover ~ label { color: gold; }
-        .back-link { display: block; text-align: center; margin-top: 20px; text-decoration: none; color: #007BFF; }
+        .star-rating label:hover ~ label {
+            color: #FFB74D;
+            transform: scale(1.1);
+        }
+        .back-link {
+            display: inline-block;
+            text-align: center;
+            margin-top: 25px;
+            text-decoration: none;
+            color: #E67A00;
+            font-weight: 500;
+            padding: 10px 20px;
+            border-radius: 6px;
+            transition: all 0.3s;
+            border: 1px solid #FFE0B2;
+            background-color: rgba(255, 224, 178, 0.2);
+        }
+        .back-link:hover {
+            color: #CC6C00;
+            background-color: rgba(255, 224, 178, 0.4);
+            text-decoration: none;
+            transform: translateY(-1px);
+        }
+        .product-name {
+            text-align: center;
+            font-size: 1.2em;
+            color: #E67A00;
+            margin-bottom: 30px;
+            padding: 10px;
+            background-color: rgba(255, 224, 178, 0.2);
+            border-radius: 6px;
+            font-weight: 600;
+        }
     </style>
 </head>
 <body>
-    <h2>✏️ Edit Review for: <?= htmlspecialchars($review['product_name']) ?></h2>
+    <h2>✏️ Edit Your Review</h2>
+    <div class="product-name"><?= htmlspecialchars($review['product_name']) ?></div>
 
     <?php if (!empty($success)): ?>
         <p class="message"><?= $success ?></p>
